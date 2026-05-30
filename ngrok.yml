@@ -1,0 +1,11 @@
+version: "2"
+authtoken: 2uXfWMksP4ouTvTNtyQxHmJHJri_24kHWa43duYzNLb2KLoty
+tunnels:
+  control-tunnel:
+    proto: http
+    addr: 8080
+    schemes: [https]
+  stream-tunnel:
+    proto: http
+    addr: 8080
+    schemes: [https]

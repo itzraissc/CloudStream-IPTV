@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ControlTask" extends="Task">
+  <interface>
+    <field id="requestUrl" type="string" />
+  </interface>
+  <script type="text/brightscript">
+    <![CDATA[
+    sub init()
+        m.top.functionName = "executeRequest"
+    end sub
+
+    sub executeRequest()
+        url = m.top.requestUrl
+        if url = invalid or url = "" then return
+
+        http = CreateObject("roUrlTransfer")
+        http.SetCertificatesFile("common:/certs/ca-bundle.crt")
+        http.InitClientCertificates()
+        http.AddHeader("ngrok-skip-browser-warning", "1")
+        http.AddHeader("User-Agent", "CloudStream-Roku/1.0")
+        http.SetUrl(url)
+        http.SetTimeout(3000)
+        http.GetToString()
+    end sub
+    ]]>
+  </script>
+</component>

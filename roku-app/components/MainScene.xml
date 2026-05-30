@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MainScene" extends="Scene" initialFocus="mainVideo">
+  <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+
+  <children>
+    <Video
+      id="mainVideo"
+      width="1920"
+      height="1080"
+      translation="[0, 0]"
+      visible="true"
+      enableTrickPlay="false"
+    />
+
+    <Rectangle
+      id="statusBg"
+      width="500"
+      height="70"
+      translation="[710, 505]"
+      color="0x000000AA"
+      visible="false"
+    >
+      <Label
+        id="statusLabel"
+        width="500"
+        height="70"
+        horizAlign="center"
+        vertAlign="center"
+        font="font:SmallBoldSystemFont"
+        color="0xFFFFFFFF"
+      />
+    </Rectangle>
+  </children>
+</component>

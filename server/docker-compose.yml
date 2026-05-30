@@ -1,0 +1,38 @@
+services:
+  redroid:
+    image: redroid/redroid:11.0.0-latest
+    privileged: true
+    ports:
+      - "5555:5555"
+    volumes:
+      - redroid-data:/data
+    command:
+      - androidboot.redroid_width=1280
+      - androidboot.redroid_height=720
+      - androidboot.redroid_fps=30
+      - androidboot.redroid_gpu_mode=guest
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+    restart: unless-stopped
+
+  server:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - ADB_TARGET=redroid:5555
+      - STREAM_WIDTH=1280
+      - STREAM_HEIGHT=720
+      - STREAM_BITRATE=2000000
+      - STREAM_FPS=30
+      - APK_PATH=/apks/UniTV.apk
+    volumes:
+      - ../UniTV Free_5.5.0.apk:/apks/UniTV.apk:ro
+    depends_on:
+      - redroid
+    restart: unless-stopped
+
+volumes:
+  redroid-data:
